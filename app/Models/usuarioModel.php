@@ -6,25 +6,25 @@ use CodeIgniter\Model;
 
 class UsuarioModel extends Model
 {
-    // Indico la tabla de la base de datos que voy a manejar
+    // tabla
     protected $table = 'usuarios';
 
-    // La columna que identifica cada registro de manera única
+    // columna
     protected $primaryKey = 'id';
 
-    // Campos que puedo insertar o actualizar desde este modelo
+    // campos a modificar
     protected $allowedFields = [
         'nombre',
         'email',
         'password'
     ];
 
-    // Le digo a CI que maneje automáticamente created_at y updated_at
+    // manejar created_at y updated_at
     protected $useTimestamps = true;
     protected $createdField  = 'created_at'; // Nombre de la columna creada automáticamente
     protected $updatedField  = 'updated_at'; // Nombre de la columna actualizada automáticamente
 
-    // Reglas de validación antes de insertar o actualizar datos
+    // validacion antes de modificar
     protected $validationRules = [
         'nombre'   => 'required|min_length[3]|max_length[100]', // obligatorio, mínimo 3 y máximo 100 caracteres
         'email'    => 'required|valid_email|is_unique[usuarios.email]', // obligatorio, formato válido y único

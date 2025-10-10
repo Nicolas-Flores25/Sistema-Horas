@@ -6,47 +6,18 @@ use CodeIgniter\Model;
 
 class TareaModel extends Model
 {
-    protected $table            = 'tareas';
-    protected $primaryKey       = 'id';
-    protected $useAutoIncrement = true;
-    protected $returnType       = 'array';
-    protected $useSoftDeletes   = false;
-    protected $protectFields    = true;
-    protected $allowedFields    = [
-        'usuario_id',
-        'titulo',
-        'descripcion',
-        'estado',
-        'fecha_limite',
-    ];
+    // Nombre de la tabla en la base de datos
+    protected $table = 'tareas';
 
-    protected bool $allowEmptyInserts = false;
-    protected bool $updateOnlyChanged = true;
+    // Clave primaria
+    protected $primaryKey = 'id';
 
-    protected array $casts = [];
-    protected array $castHandlers = [];
+    // Campos permitidos para insertar o actualizar
+    protected $allowedFields = ['usuario_id', 'titulo', 'descripcion', 'estado', 'fecha_limite'];
 
-    // Dates
+    // Activar timestamps automáticos (created_at, updated_at)
     protected $useTimestamps = true;
-    protected $dateFormat    = 'datetime';
-    protected $createdField  = 'created_at';
-    protected $updatedField  = 'updated_at';
-    protected $deletedField  = 'deleted_at';
 
-    // Validation
-    protected $validationRules      = [];
-    protected $validationMessages   = [];
-    protected $skipValidation       = false;
-    protected $cleanValidationRules = true;
-
-    // Callbacks
-    protected $allowCallbacks = true;
-    protected $beforeInsert   = [];
-    protected $afterInsert    = [];
-    protected $beforeUpdate   = [];
-    protected $afterUpdate    = [];
-    protected $beforeFind     = [];
-    protected $afterFind      = [];
-    protected $beforeDelete   = [];
-    protected $afterDelete    = [];
+    // Formato de fechas
+    protected $dateFormat = 'datetime';
 }
